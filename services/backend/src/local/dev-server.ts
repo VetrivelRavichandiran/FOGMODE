@@ -14,7 +14,7 @@ import { createRuntime } from '../runtime.js';
 import { dueJourneys, evaluateJourney } from '../services/journey.js';
 
 const PORT = Number(process.env.PORT) || 8787;
-const HOST = '127.0.0.1';
+const HOST = process.env.HOST || '127.0.0.1';
 const EVAL_INTERVAL_MS = 60_000;
 
 const ctx = createRuntime(process.env, {

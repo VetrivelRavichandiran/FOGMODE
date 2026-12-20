@@ -1,0 +1,26 @@
+{
+  "name": "fogmode",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FOG MODE — real-time railway connection intelligence. Never lose a connection in the fog.",
+  "workspaces": [
+    "packages/core",
+    "services/backend",
+    "infra",
+    "web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @fogmode/core && npm run build -w @fogmode/backend && npm run build -w @fogmode/infra && npm run build -w @fogmode/web",
+    "typecheck": "npm run typecheck -w @fogmode/core && npm run typecheck -w @fogmode/backend && npm run typecheck -w @fogmode/infra && npm run typecheck -w @fogmode/web",
+    "test": "npm run test -w @fogmode/core && npm run test -w @fogmode/backend",
+    "dev:api": "npm run dev -w @fogmode/backend",
+    "start:api": "npm run start -w @fogmode/backend",
+    "dev:web": "npm run dev -w @fogmode/web",
+    "eval:model": "node scripts/evaluate-model.mjs",
+    "eval:simulated": "node scripts/generate-simulated-benchmark.mjs && node scripts/evaluate-model.mjs evaluation/simulated-benchmark.jsonl",
+    "cdk": "npm run cdk -w @fogmode/infra"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

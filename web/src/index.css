@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  body { @apply bg-midnight-950 font-sans text-slate-200; background-image: radial-gradient(1200px 600px at 15% -10%, rgba(34, 211, 238, 0.10), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(56, 89, 220, 0.12), transparent 55%); background-attachment: fixed; }
+  ::selection { @apply bg-electric-400/30 text-white; }
+  * { scrollbar-width: thin; scrollbar-color: #1e293b transparent; }
+  input[type='date'] { color-scheme: dark; }
+}
+
+@layer components {
+  .glass { @apply rounded-2xl border border-white/[0.08] bg-white/[0.035] shadow-card backdrop-blur-xl; }
+  .glass-strong { @apply rounded-2xl border border-white/10 bg-midnight-800/80 shadow-card backdrop-blur-xl; }
+  .card-pad { @apply p-5 sm:p-6; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-slate-400; }
+  .input { @apply w-full rounded-xl border border-white/10 bg-midnight-900/70 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-electric-400/60 focus:ring-2 focus:ring-electric-400/20; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-400/60 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-gradient-to-r from-electric-400 to-cyan-300 text-midnight-950 shadow-glow hover:from-electric-300 hover:to-cyan-200 active:scale-[0.99]; }
+  .btn-ghost { @apply btn border border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/[0.08]; }
+  .btn-danger { @apply btn border border-rose-400/30 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20; }
+  .btn-sm { @apply rounded-lg px-3 py-1.5 text-xs; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]; }
+  .link { @apply text-electric-300 underline-offset-4 transition hover:text-electric-200 hover:underline; }
+  .stat-value { @apply font-display text-3xl font-bold tracking-tight text-white; }
+  .kicker { @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-electric-300/80; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .bg-grid { background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 56px 56px; }
+  .mask-fade-b { mask-image: linear-gradient(to bottom, black 55%, transparent); }
+}
+
+.skeleton { position: relative; overflow: hidden; background: rgba(255,255,255,0.05); }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent); animation: shimmer 1.6s infinite; }

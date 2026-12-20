@@ -1,0 +1,7 @@
+{
+  "app": "npx tsx bin/fogmode.ts",
+  "context": {
+    "allowedOrigins": "",
+    "appBaseUrl": ""
+  }
+}
